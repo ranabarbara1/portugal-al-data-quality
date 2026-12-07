@@ -52,6 +52,10 @@ Excluding the coordinate-text format rule, **1,692 records (1.5%) have at least 
 
 **Why some rules are "confirm with data owner":** 45% of the establishments have an opening date earlier than their registration date (K03). That is probably legitimate, since many establishments existed before the registration regime, but only the data owner can confirm it. Flagging it as an error without that conversation would be wrong. The same applies to large capacities (a hostel for 310 guests may be real) and to possible duplicates (several units in the same building may share a name).
 
+## Power BI report
+
+The audit is also turned into a Power BI report, in its own repository: [portugal-al-powerbi](https://github.com/ranabarbara1/portugal-al-powerbi). `src/export_powerbi.py` writes the star schema (3 CSVs) that the report reads.
+
 ## Python and SQL cross-validation
 
 The rules are implemented twice, in Python (pandas) and in PostgreSQL/PostGIS, and the two scorecards were compared on the same extract loaded into a local PostgreSQL 17 + PostGIS 3.6 database. **All 16 rules returned identical counts**, after one fix that the comparison itself exposed:
@@ -71,6 +75,7 @@ sql/checks_postgresql.sql      the same rules in PostgreSQL/PostGIS, one query p
 sql/scorecard_postgresql.sql   one query with the count of every rule, to compare with Python
 results/                  scorecard.csv, failures_by_record.csv, by_district.csv
 figures/                  scorecard and geocoding charts
+src/export_powerbi.py     exports the star schema used by the Power BI report
 ```
 
 `failures_by_record.csv` lists only the public registration number, municipality, district and failed rules. **Names and street addresses are never written to the outputs**, because many establishments are registered under a private person's name.
